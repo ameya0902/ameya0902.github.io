@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ameya Diwate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: case-study portfolio. Hero with a data-to-decision flow, projects first as problem / build / stack, skills grouped by job, then a dated timeline. */
+:root {
+  --bg: #F5F7F8;
+  --surface: #FFFFFF;
+  --fg: #12171C;
+  --muted: #566170;
+  --line: #D9DFE4;
+  --accent: #0B7A75;
+  --accent-soft: #E1F2F0;
+  --accent-ink: #FFFFFF;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1316; --surface: #151C20; --fg: #E8EDF0; --muted: #9AA7B2; --line: #26313A;
+    --accent: #4FD1C5; --accent-soft: #14312F; --accent-ink: #0E1316; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1316; --surface: #151C20; --fg: #E8EDF0; --muted: #9AA7B2; --line: #26313A;
+  --accent: #4FD1C5; --accent-soft: #14312F; --accent-ink: #0E1316; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 800px; margin: 0 auto; min-width: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+header { display: flex; flex-direction: column; gap: 18px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 9vw, 4.4rem); line-height: 1.02; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.role { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.1rem, 3.2vw, 1.35rem); margin: 0; }
+.role span { color: var(--accent); }
+.lede { max-width: 62ch; margin: 0; color: var(--muted); font-size: 17px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.btn { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; font-weight: 500; font-size: 14px; border-radius: 6px; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn:hover { border-color: var(--accent); }
+.mail { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin: 0; overflow-wrap: anywhere; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.flow .node { font-family: var(--font-mono); font-size: 13px; padding: 6px 12px; border: 1px solid var(--line); background: var(--surface); border-radius: 4px; }
+.flow .node.end { background: var(--accent-soft); border-color: var(--accent); color: var(--fg); }
+.flow .arrow { color: var(--accent); font-family: var(--font-mono); }
+
+section { padding-block: 40px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; }
+section:last-of-type { border-bottom: 0; }
+h2 { font-family: var(--font-display); font-size: 1.5rem; margin: 0 0 20px; letter-spacing: -.01em; }
+.side { padding-top: 6px; }
+
+.cases { display: grid; gap: 20px; }
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: grid; gap: 16px; min-width: 0; }
+.case h3 { font-family: var(--font-display); font-size: 1.25rem; margin: 4px 0 0; letter-spacing: -.01em; }
+.case dl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px 16px; margin: 0; }
+.case dt { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
+.case dd { margin: 0; color: var(--fg); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--font-mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); background: var(--bg); border-radius: 4px; }
+
+.skillgroups { display: grid; gap: 28px; }
+.group { display: grid; gap: 10px; }
+.group h3 { font-family: var(--font-display); font-size: 1.05rem; margin: 0; }
+.group p { margin: 0; color: var(--muted); font-size: 15px; max-width: 62ch; }
+
+.timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px; }
+.timeline li { display: grid; gap: 4px; padding-left: 20px; position: relative; border-left: 2px solid var(--line); }
+.timeline li::before { content: ""; position: absolute; left: -6px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.timeline h3 { font-family: var(--font-display); font-size: 1.1rem; margin: 0; }
+.timeline p { margin: 0; color: var(--muted); }
+
+dl.contact { margin: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px 16px; }
+dl.contact dt { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+dl.contact dd { margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  section { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .side { padding-top: 0; }
+  .case { padding: 18px; }
+  .case dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .case dd { margin-bottom: 12px; }
+  dl.contact { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  dl.contact dd { margin-bottom: 12px; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="label">Bengaluru, India</span>
+    <h1>Ameya Diwate</h1>
+    <p class="role">Data Scientist <span>/</span> applied ML, GenAI and analytics</p>
+    <p class="lede">I build the full path from raw business data to a decision: pipelines that prepare the data, models and language-model agents that reason over it, and dashboards and reports that clients actually use. Currently a Data Science Engineer at Sirpi, working on client projects in manufacturing and wind energy.</p>
+    <div class="flow" aria-label="How I work: from raw data to decision">
+      <span class="node">Raw data</span><span class="arrow">→</span>
+      <span class="node">Pipeline</span><span class="arrow">→</span>
+      <span class="node">Model or agent</span><span class="arrow">→</span>
+      <span class="node end">Decision or report</span>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="https://www.linkedin.com/in/ameya-diwate">LinkedIn</a>
+      <a class="btn" href="https://github.com/ameya0902">GitHub</a>
+    </div>
+    <p class="mail">ameyadiwate2002@gmail.com</p>
+  </header>
+
+  <section>
+    <div class="side"><span class="label">Projects</span></div>
+    <div>
+      <h2>Selected work</h2>
+      <div class="cases">
+        <article class="case">
+          <div>
+            <span class="label">Canara Hydraulics, since Sep 2026</span>
+            <h3>CommitIQ: AI delivery-commitment engine</h3>
+          </div>
+          <dl>
+            <dt>Problem</dt><dd>A hydraulic cylinder manufacturer needs to know which delivery dates it can safely promise to customers, and the answer depends on data spread across its SAP system.</dd>
+            <dt>Built</dt><dd>An agentic pipeline over the client's SAP data. Specialised steps gather the relevant records and a language model reasons over them to support the delivery commitment. The model is self-hosted with Ollama, so business data stays inside the client's environment.</dd>
+            <dt>Stack</dt><dd><div class="chips"><span class="chip">Agentic AI</span><span class="chip">LLMs</span><span class="chip">Ollama</span><span class="chip">SAP data</span><span class="chip">Python</span></div></dd>
+          </dl>
+        </article>
+        <article class="case">
+          <div>
+            <span class="label">Wind</span>
+            <h3>WindVista: wind energy analytics suite</h3>
+          </div>
+          <dl>
+            <dt>Problem</dt><dd>Wind energy analysis needs repeatable reports and an interactive way to explore results, delivered to a client on a schedule.</dd>
+            <dt>Built</dt><dd>Data pipelines (ETL), an interactive R Shiny application and a family of generated reports: Final Approach, Overall and Analysis reports, plus an Excel summary workbook refreshed by scheduled scripts. I maintain the report generators, resolve issues raised in client reviews and send updated analysis reports to the client.</dd>
+            <dt>Stack</dt><dd><div class="chips"><span class="chip">R</span><span class="chip">R Shiny</span><span class="chip">R Markdown</span><span class="chip">ETL</span><span class="chip">Excel automation</span></div></dd>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="side"><span class="label">Skills</span></div>
+    <div>
+      <h2>What I work with</h2>
+      <div class="skillgroups">
+        <div class="group">
+          <h3>Programming and data analysis</h3>
+          <div class="chips"><span class="chip">Python</span><span class="chip">R</span><span class="chip">SQL</span><span class="chip">NumPy</span><span class="chip">pandas</span></div>
+          <p>Cleaning, merging and reshaping data with pandas and SQL, numerical work with NumPy, and statistical analysis in Python and R.</p>
+        </div>
+        <div class="group">
+          <h3>Machine learning and generative AI</h3>
+          <div class="chips"><span class="chip">Machine learning</span><span class="chip">LLM pipelines</span><span class="chip">Agentic AI</span><span class="chip">Self-hosted LLMs (Ollama)</span><span class="chip">Databricks GenAI Fundamentals</span></div>
+          <p>Preparing features, training and evaluating predictive models, and building multi-step AI pipelines around language models. Databricks Academy accredited in generative AI.</p>
+        </div>
+        <div class="group">
+          <h3>Visualization and reporting</h3>
+          <div class="chips"><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">R Shiny</span><span class="chip">R Markdown</span><span class="chip">Excel automation</span></div>
+          <p>Dashboards and reports that let clients follow key figures and explore the data themselves, with repeatable report generation and scheduled Excel summaries.</p>
+        </div>
+        <div class="group">
+          <h3>Data engineering</h3>
+          <div class="chips"><span class="chip">ETL</span><span class="chip">SAP data</span><span class="chip">Scheduled pipelines</span></div>
+          <p>Moving data out of source systems and into analysis-ready form, and keeping it fresh on a schedule.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="side"><span class="label">Experience</span></div>
+    <div>
+      <h2>Where I've worked</h2>
+      <ol class="timeline">
+        <li>
+          <span class="label">Aug 2025 to present</span>
+          <h3>Data Science Engineer, Sirpi Products and Services</h3>
+          <p>I split my time between two client projects. On Canara Hydraulics I build CommitIQ, an agentic AI pipeline over SAP data that uses a self-hosted language model. On Wind I maintain the WindVista analytics suite: fixing report generators and scheduled Excel summaries when client reviews flag issues, and sending updated analysis reports to the client.</p>
+        </li>
+        <li>
+          <span class="label">Apr 2025 to Aug 2025</span>
+          <h3>Data Science Intern, Sirpi Products and Services</h3>
+          <p>Worked on client data science projects as an intern, then moved into a full-time Data Science Engineer role after four months.</p>
+        </li>
+        <li>
+          <span class="label">Earlier</span>
+          <h3>Intern, Rubik's</h3>
+          <p>Six-month internship before joining Sirpi.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="side"><span class="label">Education</span></div>
+    <div>
+      <h2>Background</h2>
+      <p style="margin:0 0 12px">Bachelor's degree in Computer Engineering, CGPA 8.</p>
+      <p style="margin:0">Databricks Academy Accreditation, Generative AI Fundamentals (Nov 2026).</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="side"><span class="label">Contact</span></div>
+    <div>
+      <h2>Get in touch</h2>
+      <dl class="contact">
+        <dt>Email</dt><dd>ameyadiwate2002@gmail.com</dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ameya-diwate">linkedin.com/in/ameya-diwate</a></dd>
+        <dt>GitHub</dt><dd><a href="https://github.com/ameya0902">github.com/ameya0902</a></dd>
+      </dl>
+    </div>
+  </section>
+</div>
+
+</html>
