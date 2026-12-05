@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-/* Layout: case-study portfolio. Hero with a data-to-decision flow, projects first as problem / build / stack, skills grouped by job, then a dated timeline. */
+/* Layout: case-study portfolio matching the CV. Hero with proof numbers, projects first as problem / built / result / stack, skills grouped by job, dated timeline. */
 :root {
   --bg: #F5F7F8;
   --surface: #FFFFFF;
@@ -55,10 +55,10 @@ h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem
 .btn:hover { border-color: var(--accent); }
 .mail { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin: 0; overflow-wrap: anywhere; }
 
-.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
-.flow .node { font-family: var(--font-mono); font-size: 13px; padding: 6px 12px; border: 1px solid var(--line); background: var(--surface); border-radius: 4px; }
-.flow .node.end { background: var(--accent-soft); border-color: var(--accent); color: var(--fg); }
-.flow .arrow { color: var(--accent); font-family: var(--font-mono); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 8px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 2px; min-width: 0; }
+.stat b { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.1; color: var(--accent); letter-spacing: -.01em; }
+.stat span { font-size: 13px; color: var(--muted); line-height: 1.4; }
 
 section { padding-block: 40px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; }
 section:last-of-type { border-bottom: 0; }
@@ -70,7 +70,8 @@ h2 { font-family: var(--font-display); font-size: 1.5rem; margin: 0 0 20px; lett
 .case h3 { font-family: var(--font-display); font-size: 1.25rem; margin: 4px 0 0; letter-spacing: -.01em; }
 .case dl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px 16px; margin: 0; }
 .case dt { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
-.case dd { margin: 0; color: var(--fg); }
+.case dd { margin: 0; }
+.case dd ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { font-family: var(--font-mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); background: var(--bg); border-radius: 4px; }
@@ -78,13 +79,12 @@ h2 { font-family: var(--font-display); font-size: 1.5rem; margin: 0 0 20px; lett
 .skillgroups { display: grid; gap: 28px; }
 .group { display: grid; gap: 10px; }
 .group h3 { font-family: var(--font-display); font-size: 1.05rem; margin: 0; }
-.group p { margin: 0; color: var(--muted); font-size: 15px; max-width: 62ch; }
 
 .timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px; }
-.timeline li { display: grid; gap: 4px; padding-left: 20px; position: relative; border-left: 2px solid var(--line); }
-.timeline li::before { content: ""; position: absolute; left: -6px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.timeline > li { display: grid; gap: 4px; padding-left: 20px; position: relative; border-left: 2px solid var(--line); }
+.timeline > li::before { content: ""; position: absolute; left: -6px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .timeline h3 { font-family: var(--font-display); font-size: 1.1rem; margin: 0; }
-.timeline p { margin: 0; color: var(--muted); }
+.timeline ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); display: grid; gap: 6px; }
 
 dl.contact { margin: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px 16px; }
 dl.contact dt { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
@@ -105,16 +105,17 @@ dl.contact dd { margin: 0; overflow-wrap: anywhere; }
   <header>
     <span class="label">Bengaluru, India</span>
     <h1>Ameya Diwate</h1>
-    <p class="role">Data Scientist <span>/</span> applied ML, GenAI and analytics</p>
-    <p class="lede">I build the full path from raw business data to a decision: pipelines that prepare the data, models and language-model agents that reason over it, and dashboards and reports that clients actually use. Currently a Data Science Engineer at Sirpi, working on client projects in manufacturing and wind energy.</p>
-    <div class="flow" aria-label="How I work: from raw data to decision">
-      <span class="node">Raw data</span><span class="arrow">→</span>
-      <span class="node">Pipeline</span><span class="arrow">→</span>
-      <span class="node">Model or agent</span><span class="arrow">→</span>
-      <span class="node end">Decision or report</span>
+    <p class="role">Data Scientist <span>/</span> analytics, predictive models and AI agents</p>
+    <p class="lede">I build the full path from raw business data to a decision: ETL pipelines and validation, predictive models and self-hosted LLM agents, and dashboards and automated reports that clients use. Data Science Engineer at Sirpi, working on wind energy analytics and AI planning for manufacturing.</p>
+    <div class="stats">
+      <div class="stat"><b>400+</b><span>wind masts processed across multiple sites</span></div>
+      <div class="stat"><b>2-3 days to under 2 hours</b><span>report generation, across 7 automated client reports</span></div>
+      <div class="stat"><b>5+</b><span>Power BI and R Shiny dashboards for KPI monitoring</span></div>
+      <div class="stat"><b>Under 40 s</b><span>per order for an LLM planning engine on self-hosted models</span></div>
     </div>
     <div class="links">
-      <a class="btn primary" href="https://www.linkedin.com/in/ameya-diwate">LinkedIn</a>
+      <a class="btn primary" href="Ameya_Diwate_Resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/ameya-diwate">LinkedIn</a>
       <a class="btn" href="https://github.com/ameya0902">GitHub</a>
     </div>
     <p class="mail">ameyadiwate2002@gmail.com</p>
@@ -127,24 +128,50 @@ dl.contact dd { margin: 0; overflow-wrap: anywhere; }
       <div class="cases">
         <article class="case">
           <div>
-            <span class="label">Canara Hydraulics, since Sep 2026</span>
+            <span class="label">Client: hydraulics manufacturer (SAP) · Sep 2026 to present</span>
             <h3>CommitIQ: AI delivery-commitment engine</h3>
           </div>
           <dl>
-            <dt>Problem</dt><dd>A hydraulic cylinder manufacturer needs to know which delivery dates it can safely promise to customers, and the answer depends on data spread across its SAP system.</dd>
-            <dt>Built</dt><dd>An agentic pipeline over the client's SAP data. Specialised steps gather the relevant records and a language model reasons over them to support the delivery commitment. The model is self-hosted with Ollama, so business data stays inside the client's environment.</dd>
-            <dt>Stack</dt><dd><div class="chips"><span class="chip">Agentic AI</span><span class="chip">LLMs</span><span class="chip">Ollama</span><span class="chip">SAP data</span><span class="chip">Python</span></div></dd>
+            <dt>Problem</dt><dd>A hydraulic cylinder manufacturer's planning team checked material availability by hand (MRP) to promise delivery dates.</dd>
+            <dt>Built</dt><dd>
+              <ul>
+                <li>An AI planning engine that predicts, for each sales order, the committable dispatch week, the material-ready week and a Green, Yellow or Red risk, with a traceable explanation.</li>
+                <li>Mapped the order-to-dispatch workflow with the client's planning, materials and SAP teams, defined the business rules, and ran a data-gap analysis on SAP exports (multi-level BOM, inventory, PR/PO, sales orders).</li>
+                <li>An agentic pipeline: a Python engine for BOM explosion, stock allocation by dispatch date and critical-path scheduling; a self-hosted LLM (gpt-oss-20b on Ollama) for decisions; and a rule checker with self-correction that verifies every figure against source data.</li>
+              </ul>
+            </dd>
+            <dt>Result</dt><dd>
+              <ul>
+                <li>100% of figures verified against source data on test scenarios.</li>
+                <li>Deployed on the company GPU server with the DevOps team for NDA compliance.</li>
+                <li>Compared LLMs with a classifier model and cut latency to under 40 seconds per order for most orders, with fallbacks for incomplete data.</li>
+              </ul>
+            </dd>
+            <dt>Stack</dt><dd><div class="chips"><span class="chip">Python</span><span class="chip">Ollama</span><span class="chip">gpt-oss-20b</span><span class="chip">Agentic AI</span><span class="chip">SAP data</span><span class="chip">BOM and MRP</span></div></dd>
           </dl>
         </article>
         <article class="case">
           <div>
-            <span class="label">Wind</span>
+            <span class="label">Apr 2025 to present</span>
             <h3>WindVista: wind energy analytics suite</h3>
           </div>
           <dl>
-            <dt>Problem</dt><dd>Wind energy analysis needs repeatable reports and an interactive way to explore results, delivered to a client on a schedule.</dd>
-            <dt>Built</dt><dd>Data pipelines (ETL), an interactive R Shiny application and a family of generated reports: Final Approach, Overall and Analysis reports, plus an Excel summary workbook refreshed by scheduled scripts. I maintain the report generators, resolve issues raised in client reviews and send updated analysis reports to the client.</dd>
-            <dt>Stack</dt><dd><div class="chips"><span class="chip">R</span><span class="chip">R Shiny</span><span class="chip">R Markdown</span><span class="chip">ETL</span><span class="chip">Excel automation</span></div></dd>
+            <dt>Problem</dt><dd>Site assessment and energy prediction depend on large volumes of raw wind mast and sensor data from many sites, which was slow to analyse and report.</dd>
+            <dt>Built</dt><dd>
+              <ul>
+                <li>Worked on WindVista, the central wind data platform, along with Shear (wind speed at different heights), the Long Term Tool and WindexGraph (raw wind mast analysis).</li>
+                <li>R Shiny apps, ETL pipelines and automated reports with validation and anomaly detection.</li>
+                <li>Supported Windcheck, Batchupload and Wind-bug for reporting, sensor monitoring and issue tracking.</li>
+              </ul>
+            </dd>
+            <dt>Result</dt><dd>
+              <ul>
+                <li>Processed data from 400+ wind masts across multiple sites.</li>
+                <li>7 automated client reports, cutting analysis and report generation from 2-3 days to under 2 hours.</li>
+                <li>5+ Power BI and R Shiny dashboards for KPI monitoring and decision support.</li>
+              </ul>
+            </dd>
+            <dt>Stack</dt><dd><div class="chips"><span class="chip">R</span><span class="chip">R Shiny</span><span class="chip">R Markdown</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Power BI</span></div></dd>
           </dl>
         </article>
       </div>
@@ -158,23 +185,27 @@ dl.contact dd { margin: 0; overflow-wrap: anywhere; }
       <div class="skillgroups">
         <div class="group">
           <h3>Programming and data analysis</h3>
-          <div class="chips"><span class="chip">Python</span><span class="chip">R</span><span class="chip">SQL</span><span class="chip">NumPy</span><span class="chip">pandas</span></div>
-          <p>Cleaning, merging and reshaping data with pandas and SQL, numerical work with NumPy, and statistical analysis in Python and R.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">pandas</span><span class="chip">R</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span></div>
         </div>
         <div class="group">
-          <h3>Machine learning and generative AI</h3>
-          <div class="chips"><span class="chip">Machine learning</span><span class="chip">LLM pipelines</span><span class="chip">Agentic AI</span><span class="chip">Self-hosted LLMs (Ollama)</span><span class="chip">Databricks GenAI Fundamentals</span></div>
-          <p>Preparing features, training and evaluating predictive models, and building multi-step AI pipelines around language models. Databricks Academy accredited in generative AI.</p>
+          <h3>Data science and machine learning</h3>
+          <div class="chips"><span class="chip">Statistical analysis</span><span class="chip">EDA</span><span class="chip">Predictive modelling</span><span class="chip">Feature engineering</span><span class="chip">Data validation</span><span class="chip">Regression</span><span class="chip">Classification</span><span class="chip">Decision trees</span><span class="chip">Random forest</span><span class="chip">SVM</span><span class="chip">Clustering</span><span class="chip">Neural networks</span><span class="chip">AutoML</span></div>
         </div>
         <div class="group">
-          <h3>Visualization and reporting</h3>
-          <div class="chips"><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">R Shiny</span><span class="chip">R Markdown</span><span class="chip">Excel automation</span></div>
-          <p>Dashboards and reports that let clients follow key figures and explore the data themselves, with repeatable report generation and scheduled Excel summaries.</p>
+          <h3>Generative AI and LLMs</h3>
+          <div class="chips"><span class="chip">LLM agents</span><span class="chip">Tool and function calling</span><span class="chip">Prompt engineering</span><span class="chip">Open-source LLMs (gpt-oss, Llama, Qwen)</span><span class="chip">Ollama</span><span class="chip">Self-hosted deployment</span><span class="chip">OpenAI-compatible APIs</span><span class="chip">Output validation</span></div>
         </div>
         <div class="group">
-          <h3>Data engineering</h3>
-          <div class="chips"><span class="chip">ETL</span><span class="chip">SAP data</span><span class="chip">Scheduled pipelines</span></div>
-          <p>Moving data out of source systems and into analysis-ready form, and keeping it fresh on a schedule.</p>
+          <h3>Business intelligence and reporting</h3>
+          <div class="chips"><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">R Shiny</span><span class="chip">R Markdown</span><span class="chip">Excel</span><span class="chip">Data visualization</span></div>
+        </div>
+        <div class="group">
+          <h3>Data engineering, cloud and tools</h3>
+          <div class="chips"><span class="chip">ETL</span><span class="chip">Data pipelines</span><span class="chip">Workflow automation</span><span class="chip">Azure</span><span class="chip">AWS</span><span class="chip">Microsoft Fabric</span><span class="chip">Power Automate</span><span class="chip">Copilot Studio</span><span class="chip">Git and GitHub</span><span class="chip">Linux</span></div>
+        </div>
+        <div class="group">
+          <h3>Domain knowledge</h3>
+          <div class="chips"><span class="chip">Wind energy analytics</span><span class="chip">Wind resource assessment</span><span class="chip">Wind mast and sensor data</span><span class="chip">Manufacturing planning</span><span class="chip">BOM, MRP, PR and PO</span></div>
         </div>
       </div>
     </div>
@@ -186,19 +217,23 @@ dl.contact dd { margin: 0; overflow-wrap: anywhere; }
       <h2>Where I've worked</h2>
       <ol class="timeline">
         <li>
-          <span class="label">Aug 2025 to present</span>
+          <span class="label">Apr 2025 to present</span>
           <h3>Data Science Engineer, Sirpi Products and Services</h3>
-          <p>I split my time between two client projects. On Canara Hydraulics I build CommitIQ, an agentic AI pipeline over SAP data that uses a self-hosted language model. On Wind I maintain the WindVista analytics suite: fixing report generators and scheduled Excel summaries when client reviews flag issues, and sending updated analysis reports to the client.</p>
+          <ul>
+            <li>Develop analytics, predictive models and LLM-based AI agents using R, Python, SQL, R Shiny and self-hosted open-source LLMs.</li>
+            <li>Run EDA, statistical analysis, data validation and anomaly detection, and build ETL pipelines and data models.</li>
+            <li>Built 7 automated client reports, cutting analysis and report generation from 2-3 days to under 2 hours.</li>
+            <li>Develop 5+ Power BI and R Shiny dashboards for KPI monitoring, decision support and strategic planning.</li>
+            <li>Work with stakeholders, QA and developers in Agile teams using Git, GitHub and Azure.</li>
+          </ul>
         </li>
         <li>
-          <span class="label">Apr 2025 to Aug 2025</span>
-          <h3>Data Science Intern, Sirpi Products and Services</h3>
-          <p>Worked on client data science projects as an intern, then moved into a full-time Data Science Engineer role after four months.</p>
-        </li>
-        <li>
-          <span class="label">Earlier</span>
-          <h3>Intern, Rubik's</h3>
-          <p>Six-month internship before joining Sirpi.</p>
+          <span class="label">Jul 2024 to Dec 2024</span>
+          <h3>Data Science Intern, Rubixe (AI Solutions)</h3>
+          <ul>
+            <li>Developed ML models (regression, decision trees, random forest, SVM, neural networks) and NLP prototypes using Python, SQL and Azure.</li>
+            <li>Handled preprocessing, feature engineering and EDA, and applied K-Means and PCA for pattern discovery.</li>
+          </ul>
         </li>
       </ol>
     </div>
@@ -207,8 +242,10 @@ dl.contact dd { margin: 0; overflow-wrap: anywhere; }
   <section>
     <div class="side"><span class="label">Education</span></div>
     <div>
-      <h2>Background</h2>
-      <p style="margin:0 0 12px">Bachelor's degree in Computer Engineering, CGPA 8.</p>
+      <h2>Education and certifications</h2>
+      <p style="margin:0 0 12px">B.E. in Computer Technology, Priyadarshini College of Engineering, 2019 to 2023.</p>
+      <p style="margin:0 0 12px">Certified Data Scientist, IABAC.</p>
+      <p style="margin:0 0 12px">HackerRank SQL (Intermediate) Certificate.</p>
       <p style="margin:0">Databricks Academy Accreditation, Generative AI Fundamentals (Nov 2026).</p>
     </div>
   </section>
@@ -221,6 +258,7 @@ dl.contact dd { margin: 0; overflow-wrap: anywhere; }
         <dt>Email</dt><dd>ameyadiwate2002@gmail.com</dd>
         <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ameya-diwate">linkedin.com/in/ameya-diwate</a></dd>
         <dt>GitHub</dt><dd><a href="https://github.com/ameya0902">github.com/ameya0902</a></dd>
+        <dt>Resume</dt><dd><a href="Ameya_Diwate_Resume.pdf">Open resume (PDF)</a></dd>
       </dl>
     </div>
   </section>
