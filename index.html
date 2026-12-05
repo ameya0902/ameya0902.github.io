@@ -9,14 +9,14 @@
 <style>
 /* Layout: nav row, then a dotted hero panel with proof numbers, projects as case studies, skills by job, dated timeline, footer. */
 :root {
-  --bg: #F4F6FA;
+  --bg: #F3F6F7;
   --surface: #FFFFFF;
-  --fg: #0F172A;
-  --muted: #58637A;
-  --line: #DCE2EB;
-  --dot: #DCE2EB;
-  --accent: #2563EB;
-  --accent-soft: #E8F0FE;
+  --fg: #11171C;
+  --muted: #566170;
+  --line: #D8DFE4;
+  --dot: #CBD5DB;
+  --accent: #0B7A75;
+  --accent-soft: #E1F2F0;
   --accent-ink: #FFFFFF;
   --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -24,13 +24,13 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0B1220; --surface: #111A2B; --fg: #E6EBF3; --muted: #98A5BA; --line: #22304A; --dot: #22304A;
-    --accent: #7DA6FF; --accent-soft: #172746; --accent-ink: #0B1220; color-scheme: dark;
+    --bg: #0D1215; --surface: #141B1F; --fg: #E8EDF0; --muted: #9AA7B2; --line: #25303A; --dot: #25303A;
+    --accent: #4FD1C5; --accent-soft: #14312F; --accent-ink: #0D1215; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0B1220; --surface: #111A2B; --fg: #E6EBF3; --muted: #98A5BA; --line: #22304A; --dot: #22304A;
-  --accent: #7DA6FF; --accent-soft: #172746; --accent-ink: #0B1220; color-scheme: dark;
+  --bg: #0D1215; --surface: #141B1F; --fg: #E8EDF0; --muted: #9AA7B2; --line: #25303A; --dot: #25303A;
+  --accent: #4FD1C5; --accent-soft: #14312F; --accent-ink: #0D1215; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -57,6 +57,8 @@ nav ul a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .hero {
   display: flex; flex-direction: column; gap: 20px;
   background-color: var(--surface);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 18px 18px;
   border: 1px solid var(--line); border-radius: 12px;
   padding: 40px 36px;
 }
@@ -123,25 +125,6 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   dl.contact { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 16px 18px; }
   dl.contact dd { margin-bottom: 12px; }
 }
-/* Vivid hero band and tinted details */
-.hero { background: linear-gradient(135deg, #0A1A44 0%, #123A8C 58%, #1F63DC 100%); border-color: transparent; padding-block: 48px; }
-.hero h1, .hero .role { color: #FFFFFF; }
-.hero .role span { color: #7FD6FF; }
-.hero .label, .hero .mail { color: #BFD3FF; }
-.hero .lede { background: transparent; color: #D6E2FF; }
-.hero .stat { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.2); }
-.hero .stat b { color: #7FD6FF; }
-.hero .stat span { color: #D6E2FF; }
-.hero .btn { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.35); color: #FFFFFF; }
-.hero .btn.primary { background: #FFFFFF; color: #0A1A44; border-color: #FFFFFF; }
-.hero .btn:hover { border-color: #7FD6FF; }
-.hero a:focus-visible { outline-color: #7FD6FF; }
-nav .brand { color: var(--accent); }
-.case-head { background: var(--accent-soft); }
-.chip { background: var(--accent-soft); border-color: transparent; }
-.group h3 { color: var(--accent); }
-.stat b { color: var(--accent); }
-@media (max-width: 640px) { .hero { padding-block: 32px; } }
 </style>
 
 <div class="wrap">
