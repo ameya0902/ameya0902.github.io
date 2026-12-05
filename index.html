@@ -7,15 +7,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-/* Layout: case-study portfolio matching the CV. Hero with proof numbers, projects first as problem / built / result / stack, skills grouped by job, dated timeline. */
+/* Layout: nav row, then a dotted hero panel with proof numbers, projects as case studies, skills by job, dated timeline, footer. */
 :root {
-  --bg: #F5F7F8;
+  --bg: #F4F6FA;
   --surface: #FFFFFF;
-  --fg: #12171C;
-  --muted: #566170;
-  --line: #D9DFE4;
-  --accent: #0B7A75;
-  --accent-soft: #E1F2F0;
+  --fg: #0F172A;
+  --muted: #58637A;
+  --line: #DCE2EB;
+  --dot: #DCE2EB;
+  --accent: #2563EB;
+  --accent-soft: #E8F0FE;
   --accent-ink: #FFFFFF;
   --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -23,89 +24,141 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0E1316; --surface: #151C20; --fg: #E8EDF0; --muted: #9AA7B2; --line: #26313A;
-    --accent: #4FD1C5; --accent-soft: #14312F; --accent-ink: #0E1316; color-scheme: dark;
+    --bg: #0B1220; --surface: #111A2B; --fg: #E6EBF3; --muted: #98A5BA; --line: #22304A; --dot: #22304A;
+    --accent: #7DA6FF; --accent-soft: #172746; --accent-ink: #0B1220; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0E1316; --surface: #151C20; --fg: #E8EDF0; --muted: #9AA7B2; --line: #26313A;
-  --accent: #4FD1C5; --accent-soft: #14312F; --accent-ink: #0E1316; color-scheme: dark;
+  --bg: #0B1220; --surface: #111A2B; --fg: #E6EBF3; --muted: #98A5BA; --line: #22304A; --dot: #22304A;
+  --accent: #7DA6FF; --accent-soft: #172746; --accent-ink: #0B1220; color-scheme: dark;
 }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+::selection { background: var(--accent); color: var(--accent-ink); }
 body {
   background: var(--bg); color: var(--fg);
-  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
-  padding-block: 40px 72px;
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+  padding-block: 24px 56px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-.wrap { max-width: 800px; margin: 0 auto; min-width: 0; }
+.wrap { max-width: 880px; margin: 0 auto; min-width: 0; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
-header { display: flex; flex-direction: column; gap: 18px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
-h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 9vw, 4.4rem); line-height: 1.02; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
-.role { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.1rem, 3.2vw, 1.35rem); margin: 0; }
+nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 20px; }
+nav .brand { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--fg); text-decoration: none; letter-spacing: -.01em; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+nav ul a { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; transition: color .15s, border-color .15s; }
+nav ul a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.hero {
+  display: flex; flex-direction: column; gap: 20px;
+  background-color: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: 40px 36px;
+}
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.8rem, 10vw, 5rem); line-height: 1; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
+.role { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.1rem, 3.2vw, 1.4rem); margin: 0; line-height: 1.35; }
 .role span { color: var(--accent); }
-.lede { max-width: 62ch; margin: 0; color: var(--muted); font-size: 17px; }
-.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-.btn { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; font-weight: 500; font-size: 14px; border-radius: 6px; }
+.lede { max-width: 60ch; margin: 0; color: var(--muted); font-size: 17px; background: var(--surface); }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; padding: 11px 18px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; font-weight: 500; font-size: 14px; border-radius: 8px; transition: transform .15s, border-color .15s; }
+.btn:hover { border-color: var(--accent); transform: translateY(-1px); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.btn:hover { border-color: var(--accent); }
 .mail { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin: 0; overflow-wrap: anywhere; }
 
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 8px; }
-.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; align-content: start; min-width: 0; }
-.stat b { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.1; color: var(--accent); letter-spacing: -.01em; }
-.stat span { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.stat b { font-family: var(--font-display); font-size: 2rem; line-height: 1; color: var(--accent); letter-spacing: -.02em; }
+.stat span { font-size: 13px; color: var(--muted); line-height: 1.45; }
 
-section { padding-block: 40px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; }
-section:last-of-type { border-bottom: 0; }
-h2 { font-family: var(--font-display); font-size: 1.5rem; margin: 0 0 20px; letter-spacing: -.01em; }
-.side { padding-top: 6px; }
+section { padding-block: 56px 8px; display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 24px; scroll-margin-top: 16px; }
+h2 { font-family: var(--font-display); font-size: 1.9rem; line-height: 1.15; margin: 0 0 24px; letter-spacing: -.02em; }
+.side { padding-top: 10px; }
 
 .cases { display: grid; gap: 20px; }
-.case { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: grid; gap: 16px; min-width: 0; }
-.case h3 { font-family: var(--font-display); font-size: 1.25rem; margin: 4px 0 0; letter-spacing: -.01em; }
-.case dl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px 16px; margin: 0; }
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-width: 0; }
+.case-head { display: grid; gap: 6px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+.case-head h3 { font-family: var(--font-display); font-size: 1.35rem; margin: 0; letter-spacing: -.01em; line-height: 1.25; }
+.pill { justify-self: start; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.case dl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 16px 16px; margin: 0; padding: 20px 24px 24px; }
 .case dt { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
 .case dd { margin: 0; }
-.case dd ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.case dd ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { font-family: var(--font-mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); background: var(--bg); border-radius: 4px; }
+.chip { font-family: var(--font-mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); background: var(--bg); border-radius: 6px; }
 
-.skillgroups { display: grid; gap: 28px; }
-.group { display: grid; gap: 10px; }
+.skillgroups { display: grid; gap: 14px; }
+.group { display: grid; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; min-width: 0; }
 .group h3 { font-family: var(--font-display); font-size: 1.05rem; margin: 0; }
 
-.timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px; }
-.timeline > li { display: grid; gap: 4px; padding-left: 20px; position: relative; border-left: 2px solid var(--line); }
-.timeline > li::before { content: ""; position: absolute; left: -6px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-.timeline h3 { font-family: var(--font-display); font-size: 1.1rem; margin: 0; }
-.timeline ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); display: grid; gap: 6px; }
+.timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 32px; }
+.timeline > li { display: grid; gap: 4px; padding-left: 24px; position: relative; border-left: 2px solid var(--line); }
+.timeline > li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+.timeline h3 { font-family: var(--font-display); font-size: 1.15rem; margin: 0; }
+.timeline ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); display: grid; gap: 8px; }
 
-dl.contact { margin: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px 16px; }
+.edu { display: grid; gap: 12px; }
+.edu p { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+
+dl.contact { margin: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
 dl.contact dt { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
 dl.contact dd { margin: 0; overflow-wrap: anywhere; }
 
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
 @media (max-width: 640px) {
-  section { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .side { padding-top: 0; }
-  .case { padding: 18px; }
-  .case dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .case dd { margin-bottom: 12px; }
-  dl.contact { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .hero { padding: 24px 20px; }
+  section { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 44px 4px; }
+  .side { padding-top: 0; margin-bottom: 4px; }
+  h2 { font-size: 1.6rem; margin-bottom: 20px; }
+  .case-head { padding: 16px 18px; }
+  .case dl { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 16px 18px 18px; }
+  .case dd { margin-bottom: 14px; }
+  .group { padding: 16px; }
+  dl.contact { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 16px 18px; }
   dl.contact dd { margin-bottom: 12px; }
 }
+/* Vivid hero band and tinted details */
+.hero { background: linear-gradient(135deg, #0A1A44 0%, #123A8C 58%, #1F63DC 100%); border-color: transparent; padding-block: 48px; }
+.hero h1, .hero .role { color: #FFFFFF; }
+.hero .role span { color: #7FD6FF; }
+.hero .label, .hero .mail { color: #BFD3FF; }
+.hero .lede { background: transparent; color: #D6E2FF; }
+.hero .stat { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.2); }
+.hero .stat b { color: #7FD6FF; }
+.hero .stat span { color: #D6E2FF; }
+.hero .btn { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.35); color: #FFFFFF; }
+.hero .btn.primary { background: #FFFFFF; color: #0A1A44; border-color: #FFFFFF; }
+.hero .btn:hover { border-color: #7FD6FF; }
+.hero a:focus-visible { outline-color: #7FD6FF; }
+nav .brand { color: var(--accent); }
+.case-head { background: var(--accent-soft); }
+.chip { background: var(--accent-soft); border-color: transparent; }
+.group h3 { color: var(--accent); }
+.stat b { color: var(--accent); }
+@media (max-width: 640px) { .hero { padding-block: 32px; } }
 </style>
 
 <div class="wrap">
-  <header>
+  <nav aria-label="Sections">
+    <a class="brand" href="#top">Ameya Diwate</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
     <span class="label">Bengaluru, India</span>
     <h1>Ameya Diwate</h1>
-    <p class="role">Data Scientist <span>/</span> Data Analyst <span>/</span> AI Engineer</p>
+    <p class="role">Data Science Engineer <span>/</span> analytics, machine learning and AI engineering</p>
     <p class="lede">I build the full path from raw business data to a decision: ETL pipelines and validation, predictive models and self-hosted LLM agents, and dashboards and automated reports that clients use. Data Science Engineer at Sirpi, working on wind energy analytics and AI planning for manufacturing.</p>
     <div class="stats">
       <div class="stat"><b>400+</b><span>wind masts processed across multiple sites</span></div>
@@ -121,15 +174,16 @@ dl.contact dd { margin: 0; overflow-wrap: anywhere; }
     <p class="mail">ameyadiwate2002@gmail.com</p>
   </header>
 
-  <section>
+  <section id="projects">
     <div class="side"><span class="label">Projects</span></div>
     <div>
       <h2>Selected work</h2>
       <div class="cases">
         <article class="case">
-          <div>
-            <span class="label">Client: hydraulics manufacturer (SAP) · Sep 2026 to present</span>
+          <div class="case-head">
+            <span class="pill">Sep 2026 to present</span>
             <h3>CommitIQ: AI delivery-commitment engine</h3>
+            <span class="label">Client: hydraulics manufacturer (SAP)</span>
           </div>
           <dl>
             <dt>Problem</dt><dd>A hydraulic cylinder manufacturer's planning team checked material availability by hand (MRP) to promise delivery dates.</dd>
@@ -151,8 +205,8 @@ dl.contact dd { margin: 0; overflow-wrap: anywhere; }
           </dl>
         </article>
         <article class="case">
-          <div>
-            <span class="label">Apr 2025 to present</span>
+          <div class="case-head">
+            <span class="pill">Apr 2025 to present</span>
             <h3>WindVista: wind energy analytics suite</h3>
           </div>
           <dl>
@@ -178,7 +232,7 @@ dl.contact dd { margin: 0; overflow-wrap: anywhere; }
     </div>
   </section>
 
-  <section>
+  <section id="skills">
     <div class="side"><span class="label">Skills</span></div>
     <div>
       <h2>What I work with</h2>
@@ -211,7 +265,7 @@ dl.contact dd { margin: 0; overflow-wrap: anywhere; }
     </div>
   </section>
 
-  <section>
+  <section id="experience">
     <div class="side"><span class="label">Experience</span></div>
     <div>
       <h2>Where I've worked</h2>
@@ -239,18 +293,20 @@ dl.contact dd { margin: 0; overflow-wrap: anywhere; }
     </div>
   </section>
 
-  <section>
+  <section id="education">
     <div class="side"><span class="label">Education</span></div>
     <div>
       <h2>Education and certifications</h2>
-      <p style="margin:0 0 12px">B.E. in Computer Technology, Priyadarshini College of Engineering, 2019 to 2023.</p>
-      <p style="margin:0 0 12px">Certified Data Scientist, IABAC.</p>
-      <p style="margin:0 0 12px">HackerRank SQL (Intermediate) Certificate.</p>
-      <p style="margin:0">Databricks Academy Accreditation, Generative AI Fundamentals (Nov 2026).</p>
+      <div class="edu">
+        <p>B.E. in Computer Technology, Priyadarshini College of Engineering, 2019 to 2023.</p>
+        <p>Certified Data Scientist, IABAC.</p>
+        <p>HackerRank SQL (Intermediate) Certificate.</p>
+        <p>Databricks Academy Accreditation, Generative AI Fundamentals (Nov 2026).</p>
+      </div>
     </div>
   </section>
 
-  <section>
+  <section id="contact">
     <div class="side"><span class="label">Contact</span></div>
     <div>
       <h2>Get in touch</h2>
@@ -262,6 +318,11 @@ dl.contact dd { margin: 0; overflow-wrap: anywhere; }
       </dl>
     </div>
   </section>
+
+  <footer>
+    <span class="label">Ameya Diwate</span>
+    <span class="label">Bengaluru, India</span>
+  </footer>
 </div>
 
 </html>
